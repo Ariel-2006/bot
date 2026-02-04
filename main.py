@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv  # Importamos la librería que instalaste
 from collections import defaultdict, deque
+from keep_alive import keep_alive
 
 from telegram import Update
 from telegram.ext import (
@@ -315,10 +316,11 @@ def main():
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text))
 
+    # Iniciar el servidor web falso para Render
+    keep_alive()
+
     print("BOT corriendo... (Ctrl+C para detener)")
-
     app.run_polling(allowed_updates=Update.ALL_TYPES)
-
 
 if __name__ == "__main__":
     main()
